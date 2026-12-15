@@ -21,7 +21,10 @@ jobs:
           docker load -i discount-app.tar
           docker run -d --name discount-app -p 127.0.0.1:8000:8000 discount-app:${{ github.sha }}
       - name: Verify deployment
-        run: python3 smoke.py
+        run: |
+          curl --fail --retry 15 --retry-all-errors --retry-delay 2 http://127.0.0.1:8000/
+          python3 smoke.py
       - name: Container logs
         if: always()
         run: docker logs discount-app || true
+
