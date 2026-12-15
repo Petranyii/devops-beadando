@@ -1,0 +1,11 @@
+test_full_discount (test_app.CalculationTests.test_full_discount) ... ok
+test_invalid (test_app.CalculationTests.test_invalid) ... ok
+test_normal (test_app.CalculationTests.test_normal) ... ok
+test_rounding (test_app.CalculationTests.test_rounding) ... ok
+test_zero_discount (test_app.CalculationTests.test_zero_discount) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+Smoke tests passed: page, calculation, invalid input

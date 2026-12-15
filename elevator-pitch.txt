@@ -1,0 +1,9 @@
+A beadandómhoz egy egyszerű kedvezménykalkulátort készítettem. A felhasználó megadja egy termék eredeti árát és a kedvezmény százalékát, az alkalmazás pedig kiszámítja, hogy mennyit kell fizetnie és mennyit spórol.
+
+A feladat fő része viszont nem maga a kalkulátor, hanem az, hogy hogyan jut el a kód automatikusan a működő alkalmazásig. Ehhez GitHubot, GitHub Actions-t és Dockert használtam.
+
+Amikor feltöltöm a kódot a GitHubra, automatikusan elindul a pipeline. Először elkészíti az alkalmazás Docker image-ét, majd lefuttatja a teszteket. Ezek ellenőrzik például a helyes számításokat és a hibás adatok kezelését. Ha minden rendben van, a folyamat elmenti az elkészült csomagot, majd ebből elindítja az alkalmazást a tesztkörnyezetben. Végül azt is ellenőrzi, hogy a weboldal elérhető és a kalkulátor megfelelően működik.
+
+Így egy kódmódosítás után nem kell külön kézzel elvégezni ezeket a lépéseket.
+
+Felvétel előtt: csak sikeres GitHub-futtatás után használd a fenti szöveget. Mutasd a weboldalt, a sikeres Actions futást és a Verify deployment naplót. Várható idő: 65–80 másodperc.

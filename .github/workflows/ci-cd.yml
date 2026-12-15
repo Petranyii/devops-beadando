@@ -1,0 +1,27 @@
+name: CI-CD
+on: [push, workflow_dispatch]
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t discount-app:${{ github.sha }} .
+      - name: Unit tests
+        run: docker run --rm discount-app:${{ github.sha }} python -m unittest -v
+      - name: Export artifact
+        run: docker save discount-app:${{ github.sha }} -o discount-app.tar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: discount-app
+          path: discount-app.tar
+      - name: Deploy artifact to sandbox
+        run: |
+          docker image rm discount-app:${{ github.sha }}
+          docker load -i discount-app.tar
+          docker run -d --name discount-app -p 127.0.0.1:8000:8000 discount-app:${{ github.sha }}
+      - name: Verify deployment
+        run: python3 smoke.py
+      - name: Container logs
+        if: always()
+        run: docker logs discount-app || true
